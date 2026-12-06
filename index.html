@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zakaria Design Studio — Original Apparel &amp; Vector Graphic Design</title>
+  <meta name="description" content="Independent graphic design studio creating 100% original vector illustrations and typographic apparel artwork for print-on-demand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #161616;
+      --muted: #5c5c5c;
+      --border: #e7e4dd;
+      --accent: #c85a32;
+      --accent-soft: #f6ebe5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.1rem;
+    }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--ink); color: #fff;
+      display: grid; place-items: center; font-size: 0.95rem;
+    }
+    .nav-links { display: flex; gap: 28px; font-size: 0.92rem; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 80px 0 56px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.82rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08; max-width: 780px; margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.08rem; color: var(--muted);
+      max-width: 620px; margin-bottom: 30px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.94rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #2d2d2d; transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; margin-top: 48px; padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; }
+    .stat span { font-size: 0.88rem; color: var(--muted); }
+
+    /* Portfolio */
+    section { padding: 64px 0; }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 20px; margin-bottom: 32px;
+    }
+    .section-head h2 { font-size: 1.9rem; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 500;
+      color: var(--muted); cursor: pointer; transition: all 0.15s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--ink); color: #fff; border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,0.06); }
+    .shirt-stage {
+      aspect-ratio: 4 / 4.2;
+      display: grid; place-items: center;
+      padding: 26px; position: relative;
+    }
+    .shirt-stage svg { width: 100%; height: 100%; max-width: 210px; max-height: 210px; }
+    .card-body { padding: 16px 18px 18px; border-top: 1px solid var(--border); }
+    .card-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 4px;
+    }
+    .card-body h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .card-body p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Standards */
+    .standards {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .pillars {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; margin-top: 28px;
+    }
+    .pillar {
+      padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg);
+    }
+    .pillar h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .pillar p { font-size: 0.9rem; color: var(--muted); }
+
+    /* About & Contact */
+    .about-grid {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: start;
+    }
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px;
+    }
+    .contact-box h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .contact-box p { font-size: 0.92rem; color: var(--muted); margin-bottom: 18px; }
+    .contact-item { font-size: 0.92rem; padding: 10px 0; border-top: 1px solid var(--border); }
+    .contact-item strong { display: block; font-size: 0.78rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 780px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">Z</span>
+        <span>Zakaria Design Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#standards">Standards</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">Original Vector &amp; Typographic Apparel</span>
+        <h1>Print-ready graphic designs crafted for everyday niches.</h1>
+        <p>
+          Zakaria Design Studio is an independent graphic design practice specializing in 100% original vector illustrations, retro badges, and clean typographic apparel for print-on-demand garments and lifestyle gifts.
+        </p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">Explore Selected Works</a>
+          <a href="#contact" class="btn btn-outline">Work With the Studio</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>100% Original</strong><span>Hand-built vector artwork</span></div>
+          <div class="stat"><strong>4500 × 5400 px</strong><span>300 DPI transparent PNGs</span></div>
+          <div class="stat"><strong>IP-Cleared</strong><span>Trademark &amp; copyright screened</span></div>
+          <div class="stat"><strong>Evergreen Niches</strong><span>Outdoors, pets, hobbies &amp; gifts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Selected Apparel Designs</h2>
+            <p>Original vector graphics previewed on classic garment colorways.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter designs by niche">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="outdoors">Outdoors</button>
+            <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+            <button class="filter-btn" data-filter="pets">Pets &amp; Nature</button>
+          </div>
+        </div>
+
+        <div class="grid" id="portfolio-grid">
+          <!-- 1. Summit Seeker -->
+          <article class="card" data-category="outdoors">
+            <div class="shirt-stage" style="background:#1f2a24;">
+              <svg viewBox="0 0 220 220" role="img" aria-label="Summit Seeker mountain badge design">
+                <circle cx="110" cy="110" r="96" fill="none" stroke="#e9dec9" stroke-width="3"/>
+                <circle cx="110" cy="110" r="86" fill="none" stroke="#c97b4b" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="144" cy="70" r="14" fill="#d9824b"/>
+                <polygon points="44,142 92,68 140,142" fill="#e9dec9"/>
+                <polygon points="92,68 107,92 96,97 88,89 79,95" fill="#1f2a24"/>
+                <polygon points="96,142 138,84 178,142" fill="#8ca995"/>
+                <line x1="40" y1="146" x2="180" y2="146" stroke="#e9dec9" stroke-width="2.5"/>
+                <text x="110" y="168" text-anchor="middle" fill="#e9dec9" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" letter-spacing="3">SUMMIT SEEKER</text>
+                <text x="110" y="184" text-anchor="middle" fill="#c97b4b" font-family="Inter, sans-serif" font-weight="600" font-size="9" letter-spacing="2.5">EXPLORE HIGHER</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Outdoors &amp; Hiking</span><span>Forest Heather</span></div>
+              <h3>Summit Seeker Badge</h3>
+              <p>Retro mountain emblem built in clean layered vector shapes for dark tees and hoodies.</p>
+            </div>
+          </article>
+
+          <!-- 2. Morning Roast -->
+          <article class="card" data-category="lifestyle">
+            <div class="shirt-stage" style="background:#f3ece1;">
+              <svg viewBox="0 0 220 220" role="img" aria-label="Slow Mornings Good Coffee design">
+                <rect x="26" y="26" width="168" height="168" rx="18" fill="none" stroke="#2c221e" stroke-width="3"/>
+                <path d="M88 64 C84 54, 96 48, 92 38" fill="none" stroke="#c85a32" stroke-width="3" stroke-linecap="round"/>
+                <path d="M110 64 C106 54, 118 48, 114 38" fill="none" stroke="#c85a32" stroke-width="3" stroke-linecap="round"/>
+                <path d="M132 64 C128 54, 140 48, 136 38" fill="none" stroke="#c85a32" stroke-width="3" stroke-linecap="round"/>
+                <path d="M68 78 H144 V116 C144 134 128 144 106 144 C84 144 68 134 68 116 Z" fill="#2c221e"/>
+                <path d="M144 88 H158 C166 88 170 94 170 102 C170 112 164 118 156 118 H144" fill="none" stroke="#2c221e" stroke-width="7"/>
+                <line x1="60" y1="150" x2="154" y2="150" stroke="#c85a32" stroke-width="4" stroke-linecap="round"/>
+                <text x="110" y="174" text-anchor="middle" fill="#2c221e" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" letter-spacing="2.2">SLOW MORNINGS</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Coffee &amp; Lifestyle</span><span>Natural Cream</span></div>
+              <h3>Slow Mornings Club</h3>
+              <p>Warm minimalist coffee graphic designed for light tees, totes, and cozy sweatshirts.</p>
+            </div>
+          </article>
+
+          <!-- 3. Purrfectly Cozy -->
+          <article class="card" data-category="pets">
+            <div class="shirt-stage" style="background:#26242b;">
+              <svg viewBox="0 0 220 220" role="img" aria-label="Stay Cozy geometric cat design">
+                <circle cx="110" cy="100" r="68" fill="#e5b887" opacity="0.18"/>
+                <path d="M74 144 C72 110 82 88 90 76 L84 52 L104 66 C108 65 112 65 116 66 L136 52 L130 76 C138 88 148 110 146 144 Z" fill="#f5ede4"/>
+                <circle cx="100" cy="88" r="3.5" fill="#26242b"/>
+                <circle cx="120" cy="88" r="3.5" fill="#26242b"/>
+                <polygon points="107,95 113,95 110,99" fill="#d97b66"/>
+                <path d="M146 138 C166 136 172 118 162 106" fill="none" stroke="#f5ede4" stroke-width="7" stroke-linecap="round"/>
+                <text x="110" y="174" text-anchor="middle" fill="#f5ede4" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" letter-spacing="3">STAY COZY</text>
+                <text x="110" y="190" text-anchor="middle" fill="#e5b887" font-family="Inter, sans-serif" font-weight="600" font-size="9" letter-spacing="2.4">CAT LOVER CLUB</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Pets &amp; Gifts</span><span>Charcoal Black</span></div>
+              <h3>Stay Cozy Cat Club</h3>
+              <p>Playful geometric feline silhouette with soft warm-neutral contrast for everyday wear.</p>
+            </div>
+          </article>
+
+          <!-- 4. Grow Slow Botanical -->
+          <article class="card" data-category="pets">
+            <div class="shirt-stage" style="background:#e9efe8;">
+              <svg viewBox="0 0 220 220" role="img" aria-label="Grow Slow botanical plant design">
+                <path d="M110 156 V66" stroke="#254031" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M110 132 C80 128 66 108 72 86 C94 92 106 108 110 132 Z" fill="#4f7c61"/>
+                <path d="M110 116 C140 112 154 92 148 70 C126 76 114 92 110 116 Z" fill="#254031"/>
+                <path d="M110 86 C92 76 86 58 96 44 C110 52 114 68 110 86 Z" fill="#c86d44"/>
+                <path d="M78 156 H142 L134 182 H86 Z" fill="#c86d44"/>
+                <text x="110" y="204" text-anchor="middle" fill="#254031" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" letter-spacing="3.5">GROW SLOW</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Gardening &amp; Botanicals</span><span>Sage Mist</span></div>
+              <h3>Grow Slow Botanical</h3>
+              <p>Crisp organic leaf composition created for gardeners, plant lovers, and spring gifting.</p>
+            </div>
+          </article>
+
+          <!-- 5. Camp Under Stars -->
+          <article class="card" data-category="outdoors">
+            <div class="shirt-stage" style="background:#182230;">
+              <svg viewBox="0 0 220 220" role="img" aria-label="Wild Nights outdoor camping design">
+                <path d="M40 154 A70 70 0 0 1 180 154 Z" fill="#243449"/>
+                <circle cx="144" cy="74" r="12" fill="#f0c97a"/>
+                <circle cx="150" cy="70" r="10" fill="#182230"/>
+                <circle cx="76" cy="76" r="2.2" fill="#f0c97a"/>
+                <circle cx="96" cy="60" r="1.8" fill="#f0c97a"/>
+                <circle cx="122" cy="82" r="2" fill="#f0c97a"/>
+                <polygon points="62,154 110,92 158,154" fill="#d97a4a"/>
+                <polygon points="94,154 110,118 126,154" fill="#182230"/>
+                <text x="110" y="178" text-anchor="middle" fill="#f4efe6" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" letter-spacing="3">WILD NIGHTS</text>
+                <text x="110" y="194" text-anchor="middle" fill="#f0c97a" font-family="Inter, sans-serif" font-weight="600" font-size="8.5" letter-spacing="2.2">SLEEP UNDER THE STARS</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Camping &amp; Travel</span><span>Midnight Navy</span></div>
+              <h3>Wild Nights Camp</h3>
+              <p>Warm campfire palette paired with crisp geometric tent and crescent moon illustration.</p>
+            </div>
+          </article>
+
+          <!-- 6. Read More Books -->
+          <article class="card" data-category="lifestyle">
+            <div class="shirt-stage" style="background:#2e2522;">
+              <svg viewBox="0 0 220 220" role="img" aria-label="One More Chapter book lover design">
+                <path d="M52 132 C74 122 94 124 110 136 C126 124 146 122 168 132 V76 C146 66 126 68 110 80 C94 68 74 66 52 76 Z" fill="#f4ead8"/>
+                <line x1="110" y1="80" x2="110" y2="136" stroke="#2e2522" stroke-width="2.5"/>
+                <line x1="66" y1="92" x2="96" y2="96" stroke="#b86b43" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="66" y1="104" x2="96" y2="108" stroke="#b86b43" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="124" y1="96" x2="154" y2="92" stroke="#b86b43" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="124" y1="108" x2="154" y2="104" stroke="#b86b43" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="110,44 113,52 121,55 113,58 110,66 107,58 99,55 107,52" fill="#e5b869"/>
+                <text x="110" y="168" text-anchor="middle" fill="#f4ead8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14.5" letter-spacing="2.2">ONE MORE CHAPTER</text>
+                <text x="110" y="184" text-anchor="middle" fill="#e5b869" font-family="Inter, sans-serif" font-weight="600" font-size="8.5" letter-spacing="2.4">READERS SOCIETY</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Reading &amp; Teachers</span><span>Espresso Brown</span></div>
+              <h3>One More Chapter</h3>
+              <p>Clean editorial book emblem tailored for readers, librarians, and literature lovers.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards" class="standards">
+      <div class="container">
+        <h2>Production &amp; Originality Standards</h2>
+        <div class="pillars">
+          <div class="pillar">
+            <h3>100% Original Vector Artwork</h3>
+            <p>Every illustration and typographic lockup is created from scratch in vector format—never copied, traced, or recycled from stock packs.</p>
+          </div>
+          <div class="pillar">
+            <h3>Strict IP &amp; Trademark Screening</h3>
+            <p>All titles, phrases, and visual concepts are screened against active trademarks and copyright guidelines prior to publication.</p>
+          </div>
+          <div class="pillar">
+            <h3>Print-Ready Technical Specs</h3>
+            <p>Exported in sRGB at 300 DPI with clean transparent edges optimized for DTG (direct-to-garment) printing on light and dark apparel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <h2 style="font-size:1.9rem; margin-bottom:14px;">About Zakaria Design Studio</h2>
+          <p style="color:var(--muted); margin-bottom:14px;">
+            Founded by independent graphic designer <strong>Zakaria Meghrarou</strong>, Zakaria Design Studio focuses on approachable, timeless apparel graphics that resonate with everyday passions—hiking, camping, coffee culture, pets, reading, gardening, and seasonal family moments.
+          </p>
+          <p style="color:var(--muted);">
+            Our workflow pairs disciplined niche research with crisp vector craftsmanship and organic visual discovery through Pinterest and social channels, building a sustainable catalog of original designs.
+          </p>
+        </div>
+        <div id="contact" class="contact-box">
+          <h3>Studio Contact</h3>
+          <p>For licensing, print-on-demand collaborations, or custom graphic inquiries:</p>
+          <div class="contact-item">
+            <strong>Designer</strong>
+            Zakaria Meghrarou
+          </div>
+          <div class="contact-item">
+            <strong>Email</strong>
+            <a href="mailto:hmedmizo8@gmail.com">hmedmizo8@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <strong>Location</strong>
+            Taroudant, Morocco
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>&copy; 2026 Zakaria Design Studio. All artwork is original.</span>
+      <span>Vector Illustration &bull; Apparel Graphics &bull; Print-on-Demand</span>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#portfolio-grid .card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
